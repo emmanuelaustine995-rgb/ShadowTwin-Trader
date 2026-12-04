@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: shadow-twin-pro
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: TRUST_PROXY_TLS
+        value: "true"
+    disk:
+      name: shadow-twin-data
+      mountPath: /var/data
+      sizeGB: 1
