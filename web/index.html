@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18"><meta name="description" content="Shadow Twin Pro — a disciplined trading workspace with a practice account, trade journal and strategy lab.">
+<title>Shadow Twin Pro | Trading Workspace</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="#top"><span class="brand-mark">ST</span><span>SHADOW TWIN<small>PRO TERMINAL</small></span></a>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="active" href="#overview">▦ <span>Overview</span></a><a href="#markets">⌁ <span>Markets</span></a><a href="#trade">⇄ <span>Trade</span></a><a href="#positions">▤ <span>Positions</span></a><a href="#journal">◷ <span>Shadow Journal</span></a><a href="#lab">⌘ <span>Strategy Lab</span></a>
+    </nav>
+    <div class="sidebar-bottom"><div class="connection"><i></i><span>Practice engine online</span></div><p>Simulated environment<br>Not connected to a broker</p></div>
+  </aside>
+  <main class="main" id="top">
+    <header class="topbar"><div><div class="eyebrow">TRADING WORKSPACE</div><h1 id="greeting">Good day, trader</h1></div><div class="top-actions"><span class="market-status"><i></i> DEMO MARKET</span><button id="logout" class="ghost" type="button">Sign out</button></div></header>
+    <p id="msg" class="message" role="status" aria-live="polite"></p>
+    <form id="auth" class="auth-card">
+      <div class="eyebrow">YOUR PRIVATE WORKSPACE</div><h2>Sign in to Shadow Twin Pro</h2><p class="muted">Start with virtual capital. Practice, measure and improve your process.</p>
+      <label>Username<input id="name" autocomplete="username" required minlength="3" maxlength="24" placeholder="your_username"></label>
+      <label>Password<input id="password" type="password" autocomplete="current-password" required minlength="12" maxlength="128" placeholder="At least 12 characters"></label>
+      <div class="auth-buttons"><button name="login" class="primary">Sign in</button><button name="register" class="secondary">Create account</button></div>
+      <small class="muted">Practice account only. No deposits or real-money orders.</small>
+    </form>
+    <div id="app" hidden>
+      <section class="metrics" id="overview">
+        <article class="metric"><span>ACCOUNT BALANCE</span><strong id="balance">—</strong><small>Virtual starting capital: $10,000</small></article>
+        <article class="metric"><span>OPEN POSITIONS</span><strong id="open-count">0</strong><small>Maximum 5 simultaneous positions</small></article>
+        <article class="metric"><span>TRADE P&amp;L</span><strong id="pnl">$0.00</strong><small id="score">You vs original plan</small></article>
+        <article class="metric"><span>MARKET FEED</span><strong class="live-label">SIMULATED</strong><small>Random demo prices — not live quotes</small></article>
+      </section>
+      <div class="content-grid">
+        <section class="card chart-card" id="markets">
+          <div class="card-head"><div><div class="eyebrow">MARKET MONITOR</div><h2 id="chart-symbol">EURUSD</h2></div><div class="price-block"><strong id="price">—</strong><span class="muted">Demo mid-price</span></div></div>
+          <div class="chart-toolbar"><select id="symbol" aria-label="Market"></select><span class="chart-tag">DEMO · TICK STREAM</span><span class="chart-tag">90 CANDLES</span></div>
+          <canvas id="chart" aria-label="Simulated market candlestick chart"></canvas>
+          <div class="chart-legend"><span><i class="bull"></i> Up candle</span><span><i class="bear"></i> Down candle</span><span><i class="plan"></i> Original plan levels</span></div>
+        </section>
+        <section class="card order-card" id="trade">
+          <div class="eyebrow">ORDER TICKET</div><h2>Place a practice trade</h2>
+          <div class="field-grid"><label>Risk per trade (%)<input id="risk" type="number" value="1" min="0.1" max="5" step="0.1"></label><label>Stop distance ×<input id="stop" type="number" value="3" min="1" max="20" step="0.5"></label><label>Reward : risk<input id="reward" type="number" value="2" min="0.5" max="10" step="0.5"></label><label>Trade thesis<select id="reason"><option>Trend</option><option>Breakout</option><option>Bounce</option><option>News</option><option>Gut feeling</option></select></label></div>
+          <div class="risk-note"><b>Risk discipline</b><span>Position size is calculated by the server. Maximum configured risk is 5% per trade.</span></div>
+          <div class="trade-buttons"><button id="buy" class="buy" type="button">Buy / Long</button><button id="sell" class="sell" type="button">Sell / Short</button></div>
+        </section>
+        <section class="card wide-card" id="positions"><div class="card-head"><div><div class="eyebrow">LIVE PRACTICE</div><h2>Open positions</h2></div><span class="subtle-pill">VIRTUAL EXECUTION</span></div><div id="open" class="table-wrap"><p class="empty">No open positions yet.</p></div></section>
+        <section class="card" id="journal"><div class="eyebrow">SIGNATURE FEATURE</div><h2>Shadow Twin journal</h2><p class="muted">Your actual result is compared with a parallel simulation that preserves the original stop and target. The twin is hypothetical, not an executable account.</p><div id="journal-list" class="journal-list"><p class="empty">Your trade comparisons will appear here.</p></div></section>
+        <section class="card" id="lab"><div class="eyebrow">RESEARCH WORKBENCH</div><h2>Strategy Lab</h2><p class="muted">Run a basic rule test on newly generated random demo history. This is not a historical-market backtest and cannot establish a strategy edge.</p><div class="lab-controls"><select id="rule" aria-label="Strategy rule"><option value="cross">Moving-average crossover</option><option value="break">20-candle breakout</option><option value="fade">Five-candle fade</option></select><button id="test" class="secondary">Run demo test</button></div><div id="result" class="result-box">No test run yet.</div></section>
+      </div>
+      <footer>Shadow Twin Pro · Practice environment · Simulated prices · No broker connection · Not investment advice</footer>
+    </div>
+  </main>
+</div>
+<script src="app.js"></script>
+</body></html>
